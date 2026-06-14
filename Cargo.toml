@@ -1,0 +1,20 @@
+[package]
+name = "moji"
+version = "0.1.0"
+edition = "2024"
+authors = ["Nathaniel Fernandes"]
+
+[features]
+default = ["shortcodes", "discord"]
+shortcodes = ["dep:phf"]
+discord = []
+
+[dependencies]
+phf = { version = "0.13.1", default-features = false, optional = true }
+
+[build-dependencies]
+ureq = "3.3.0"
+emojis = "0.8.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0.150"
+phf_codegen = "0.13.1"
